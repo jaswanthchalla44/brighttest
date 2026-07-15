@@ -77,16 +77,16 @@ export default function App() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 px-4 py-10 text-slate-100 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-background px-4 py-10 text-foreground sm:px-6 lg:px-8">
       <div className="mx-auto flex max-w-3xl flex-col gap-8">
-        <section className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur sm:p-8">
+        <section className="rounded-3xl border border-border bg-card p-6 shadow-2xl sm:p-8">
           <div className="mb-6 flex items-center gap-3">
-            <div className="rounded-2xl bg-emerald-400/15 p-3 text-emerald-300">
+            <div className="rounded-2xl bg-primary/10 p-3 text-primary">
               <CheckCircle2 className="h-6 w-6" />
             </div>
             <div>
               <h1 className="text-3xl font-bold tracking-tight">Todo List</h1>
-              <p className="text-sm text-slate-300">Keep tasks in sync with the backend contract.</p>
+              <p className="text-sm text-muted-foreground">Keep tasks in sync with the backend contract.</p>
             </div>
           </div>
 
@@ -118,8 +118,8 @@ export default function App() {
               <Skeleton className="h-16" />
             </div>
           ) : todos.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-white/15 bg-white/5 p-8 text-center text-slate-300">
-              <p className="text-lg font-semibold text-slate-100">No todos yet</p>
+            <div className="rounded-2xl border border-dashed border-border bg-muted/30 p-8 text-center text-muted-foreground">
+              <p className="text-lg font-semibold text-foreground">No todos yet</p>
               <p className="mt-1 text-sm">Create your first item using the form above.</p>
             </div>
           ) : (
@@ -127,24 +127,24 @@ export default function App() {
               {todos.map((todo) => {
                 const busy = busyIds.includes(todo.id);
                 return (
-                  <li key={todo.id} className="rounded-2xl border border-white/10 bg-slate-900/70 p-4 shadow-lg transition hover:border-emerald-400/40">
+                  <li key={todo.id} className="rounded-2xl border border-border bg-card p-4 shadow-lg transition hover:border-primary/40">
                     <div className="flex items-start gap-4">
                       <button
                         type="button"
                         onClick={() => handleToggle(todo)}
                         disabled={busy}
-                        className="mt-0.5 rounded-full p-1 transition hover:scale-105 focus:outline-none focus:ring-2 focus:ring-emerald-400 disabled:opacity-50"
+                        className="mt-0.5 rounded-full p-1 transition hover:scale-105 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
                         aria-label={todo.completed ? 'Mark todo as incomplete' : 'Mark todo as complete'}
                       >
                         {todo.completed ? (
-                          <CheckCircle2 className="h-6 w-6 text-emerald-400" />
+                          <CheckCircle2 className="h-6 w-6 text-primary" />
                         ) : (
-                          <Circle className="h-6 w-6 text-slate-400" />
+                          <Circle className="h-6 w-6 text-muted-foreground" />
                         )}
                       </button>
                       <div className="min-w-0 flex-1">
-                        <p className={`text-base font-medium ${todo.completed ? 'text-slate-400 line-through' : 'text-slate-100'}`}>{todo.text}</p>
-                        <p className="text-xs text-slate-400">ID #{todo.id}</p>
+                        <p className={`text-base font-medium ${todo.completed ? 'text-muted-foreground line-through' : 'text-foreground'}`}>{todo.text}</p>
+                        <p className="text-xs text-muted-foreground">ID #{todo.id}</p>
                       </div>
                       <Button variant="ghost" onClick={() => handleDelete(todo.id)} disabled={busy} aria-label={`Delete todo ${todo.text}`}>
                         <Trash2 className="h-4 w-4" />
