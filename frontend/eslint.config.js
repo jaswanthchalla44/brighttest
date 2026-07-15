@@ -21,7 +21,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['frontend/tests/**/*.{ts,tsx}'],
+    files: ['tests/**/*.{ts,tsx}'],
     languageOptions: {
       globals: {
         ...globals.browser,

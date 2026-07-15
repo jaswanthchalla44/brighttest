@@ -70,7 +70,7 @@ describe('todo flow integration', () => {
     mockFetchSequence([
       () => jsonResponse([{ id: 1, text: 'Toggle me', completed: false }]),
       (_, init) => {
-        expect(init?.method).toBe('PATCH');
+        expect(init?.method).toBe('PUT');
         expect(init?.body).toBe(JSON.stringify({ completed: true }));
         return jsonResponse({ id: 1, text: 'Toggle me', completed: true });
       },
