@@ -9,7 +9,7 @@ if ROOT not in sys.path:
 if BACKEND not in sys.path:
     sys.path.insert(0, BACKEND)
 
-os.environ.setdefault("DATABASE_URL", "sqlite:///./test.db")
+os.environ.setdefault("DATABASE_URL", "postgresql://localhost/test")
 
 import pytest
 from fastapi.testclient import TestClient
