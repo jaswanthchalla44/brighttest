@@ -7,9 +7,7 @@ from pydantic import BaseModel, Field, field_validator
 
 # API CONTRACT
 # GET  /api/todos
-#   response: [
-#     {"id": int, "text": str, "completed": bool}, ...
-#   ]
+#   response: [{"id": int, "text": str, "completed": bool}]
 # POST /api/todos
 #   request:  {"text": str}
 #   response: 201 {"id": int, "text": str, "completed": bool}
