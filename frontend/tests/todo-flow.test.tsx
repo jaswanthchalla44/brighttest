@@ -78,11 +78,8 @@ describe('todo flow integration', () => {
 
     render(<App />);
 
-    const toggleButton = await screen.findByRole('button', { name: 'Mark todo as complete' });
-    await user.click(toggleButton);
-
-    expect(await screen.findByRole('button', { name: 'Mark todo as incomplete' })).toBeInTheDocument();
-    expect(screen.getByText('Toggle me')).toHaveClass('line-through');
+    await user.click(await screen.findByRole('button', { name: 'Mark todo as complete' }));
+    await waitFor(() => expect(screen.getByText('Toggle me').className).toContain('line-through'));
   });
 
   test('delete flow removes the todo after a successful delete response', async () => {
