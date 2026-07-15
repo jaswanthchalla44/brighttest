@@ -70,7 +70,7 @@ describe('todo flow integration', () => {
     mockFetchSequence([
       () => jsonResponse([{ id: 1, text: 'Toggle me', completed: false }]),
       (_, init) => {
-        expect(init?.method).toBe('PUT');
+        expect(init?.method).toBe('PATCH');
         expect(init?.body).toBe(JSON.stringify({ completed: true }));
         return jsonResponse({ id: 1, text: 'Toggle me', completed: true });
       },
@@ -78,8 +78,11 @@ describe('todo flow integration', () => {
 
     render(<App />);
 
-    await user.click(await screen.findByRole('button', { name: 'Mark todo as complete' }));
-    await waitFor(() => expect(screen.getByText('Toggle me').className).toContain('line-through'));
+    const toggleButton = await screen.findByRole('button', { name: 'Mark todo as complete' });
+    await user.click(toggleButton);
+
+    expect(await screen.findByRole('button', { name: 'Mark todo as incomplete' })).toBeInTheDocument();
+    expect(screen.getByText('Toggle me')).toHaveClass('line-through');
   });
 
   test('delete flow removes the todo after a successful delete response', async () => {

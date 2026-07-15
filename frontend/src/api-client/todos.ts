@@ -40,7 +40,7 @@ export function createTodo(text: string): Promise<Todo> {
 
 export function updateTodo(id: number, completed: boolean): Promise<Todo> {
   return request<Todo>(`/api/todos/${id}`, {
-    method: 'PUT',
+    method: 'PATCH',
     body: JSON.stringify({ completed }),
   });
 }
