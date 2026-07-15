@@ -1,0 +1,17 @@
+{
+  "frontend": {
+    "type": "react",
+    "root": "frontend",
+    "entry": "frontend/src/main.tsx",
+    "devCommand": "npm run dev",
+    "buildCommand": "npm run build",
+    "config": "frontend/vite.config.ts"
+  },
+  "backend": {
+    "type": "fastapi",
+    "root": "backend",
+    "entry": "backend/main.py",
+    "devCommand": "uvicorn main:app --reload --host 0.0.0.0 --port 8000",
+    "config": "backend/pyproject.toml"
+  }
+}
